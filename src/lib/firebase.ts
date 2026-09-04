@@ -41,6 +41,15 @@ const firebaseConfig = {
 
 export const VAPID_KEY = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY || "BO8pfT4EZKzof7bGmPevECF0dHw6uFLJbduip2yx51qTRuVOQ-DfCbh6XHjEx9YKUhb5_7UNmIyW5nU5mDGm3ls";
 
+// Set up Firebase App Check debug token for test environments
+if (typeof window !== "undefined") {
+  const debugToken = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN || "AVweKogdvTCMU0M2N8rhvhgrI4--g4zLvcBiOrtoLCxVVBxaQWj6h0A9clSne5SYFKLRMCnRWRldRzyDzl6IRzsR3o6NsJK6OP-D8Eqw7awhsM5_QFEfIUBALS5ENB3sEyVhrToLTsz8g7xTmqVAAjb4";
+  if (debugToken) {
+    // @ts-ignore
+    self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken;
+  }
+}
+
 // Initialize Firebase (prevent duplicate initialization)
 const app: FirebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 const auth: Auth = getAuth(app);
