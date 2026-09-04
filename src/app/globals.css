@@ -1,0 +1,382 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+/* ============================================================
+   ROOT DESIGN TOKENS
+   ============================================================ */
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-arabic: 'Alexandria', system-ui, sans-serif;
+
+  --radius-glass: 1.5rem;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-blur: 24px;
+
+  --gold: #C59B27;
+  --gold-light: #F4ECD4;
+  --gold-dark: #947012;
+  
+  --bg-primary: #FAF7F2;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --text-primary: #121214;
+  --text-secondary: #575760;
+  --text-muted: #8E8E98;
+  --border: #E8E5DF;
+}
+
+.dark {
+  --radius-glass: 1.5rem;
+  --glass-bg: rgba(18, 18, 22, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-blur: 28px;
+
+  --bg-primary: #09090B;
+  --bg-secondary: #121215;
+  --bg-card: #16161A;
+  --text-primary: #F4F4F6;
+  --text-secondary: #A0A0AB;
+  --text-muted: #6B6B78;
+  --border: #232328;
+}
+
+/* ============================================================
+   BASE TYPOGRAPHY & SMOOTHING
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: hidden;
+  letter-spacing: -0.015em;
+}
+
+/* Arabic Typography */
+[dir="rtl"] body,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select,
+[dir="rtl"] button {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+/* High-Fashion Editorial Display Font */
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.03em;
+}
+
+[dir="rtl"] .font-editorial {
+  font-family: var(--font-arabic);
+  letter-spacing: -0.01em;
+}
+
+.font-playfair {
+  font-family: var(--font-serif) !important;
+  letter-spacing: -0.025em;
+}
+
+[dir="rtl"] .font-playfair {
+  font-family: var(--font-arabic) !important;
+  letter-spacing: -0.01em;
+}
+
+/* Modern Grotesque UI Font */
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+[dir="rtl"] .font-ui {
+  font-family: var(--font-arabic);
+}
+
+/* Selection Color */
+::selection {
+  background-color: #C59B27;
+  color: #09090B;
+}
+
+/* ============================================================
+   LIQUID GLASS & LUXURY UTILITY CLASSES
+   ============================================================ */
+@layer components {
+  /* Liquid Glass Panels (Ultra-Refined Haute Luxury) */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.07), inset 0 1.5px 2px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(0, 0, 0, 0.03);
+  }
+
+  .dark .liquid-glass {
+    background: rgba(18, 18, 22, 0.85);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.75), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Liquid Glass Shimmer for Interactive Cards */
+  .liquid-glass-interactive {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .liquid-glass-interactive::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.75s ease;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .liquid-glass-interactive:hover::before {
+    left: 160%;
+  }
+
+  /* Cinematic Dark Glass for Hero and Night Ambience Sections */
+  .hero-liquid-glass {
+    background: rgba(16, 16, 20, 0.82);
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.75), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.15);
+  }
+
+  /* Liquid Card */
+  .liquid-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(232, 229, 223, 0.85);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.06);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark .liquid-card {
+    background: #141418;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  }
+
+  .liquid-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -12px rgba(197, 155, 39, 0.12), 0 0 1px 1px rgba(197, 155, 39, 0.2);
+  }
+
+  .dark .liquid-card:hover {
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(197, 155, 39, 0.3);
+  }
+
+  /* Luxury Gold Metallic Gradient Text */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #D4AF37 0%, #F5E6B8 35%, #C59B27 70%, #947012 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Authentic Luxury Badge */
+  .luxury-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    background: rgba(197, 155, 39, 0.08);
+    border: 1px solid rgba(197, 155, 39, 0.25);
+    color: #B88E1B;
+  }
+
+  .dark .luxury-tag {
+    background: rgba(197, 155, 39, 0.12);
+    border: 1px solid rgba(197, 155, 39, 0.35);
+    color: #E9D8A4;
+  }
+
+  /* Modern Rounded-Rectangle Luxury Button (1.5rem radius, liquid glass) */
+  .btn-luxury-pill,
+  .btn-luxury-rect,
+  .btn-luxury {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.8rem;
+    border-radius: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #111114;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  [dir="rtl"] .btn-luxury-pill,
+  [dir="rtl"] .btn-luxury-rect,
+  [dir="rtl"] .btn-luxury {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  .dark .btn-luxury-pill,
+  .dark .btn-luxury-rect,
+  .dark .btn-luxury {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.95) 0%, rgba(197, 155, 39, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #09090B;
+    box-shadow: 0 10px 25px -6px rgba(197, 155, 39, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-luxury-pill:hover,
+  .btn-luxury-rect:hover,
+  .btn-luxury:hover {
+    background: #C59B27;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #09090B;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 30px -6px rgba(197, 155, 39, 0.4);
+  }
+
+  .dark .btn-luxury-pill:hover,
+  .dark .btn-luxury-rect:hover,
+  .dark .btn-luxury:hover {
+    background: #D4AF37;
+    color: #09090B;
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-luxury-pill:active,
+  .btn-luxury-rect:active,
+  .btn-luxury:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Secondary Glass Rounded-Rectangle Button */
+  .btn-glass-pill,
+  .btn-glass-rect,
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.8rem;
+    border-radius: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(220, 215, 205, 0.8);
+    color: #121214;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  [dir="rtl"] .btn-glass-pill,
+  [dir="rtl"] .btn-glass-rect,
+  [dir="rtl"] .btn-glass {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  .dark .btn-glass-pill,
+  .dark .btn-glass-rect,
+  .dark .btn-glass {
+    background: rgba(26, 26, 32, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F4F4F6;
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-glass-pill:hover,
+  .btn-glass-rect:hover,
+  .btn-glass:hover {
+    border-color: #C59B27;
+    background: #FFFFFF;
+    color: #C59B27;
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .dark .btn-glass-pill:hover,
+  .dark .btn-glass-rect:hover,
+  .dark .btn-glass:hover {
+    border-color: #C59B27;
+    background: #202026;
+    color: #D4AF37;
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  /* Golden Primary Button */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.8rem;
+    border-radius: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #D4AF37 0%, #C59B27 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #09090B;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 25px -6px rgba(197, 155, 39, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  [dir="rtl"] .btn-gold {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  .btn-gold:hover {
+    background: #D4AF37;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 28px -6px rgba(197, 155, 39, 0.45);
+  }
+}
+
+/* Hide scrollbars cleanly */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
