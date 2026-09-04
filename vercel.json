@@ -2,7 +2,7 @@
   "framework": "nextjs",
   "buildCommand": "next build",
   "cleanUrls": true,
-  "regions": ["fra1", "cdg1"],
+  "regions": ["fra1"],
   "headers": [
     {
       "source": "/(.*)",
