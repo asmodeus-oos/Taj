@@ -36,7 +36,7 @@ export default function RegisterPage() {
       return;
     }
 
-    if (register) await register();
+    if (register) await register(formData.email, formData.password, formData.name);
     toast.success(isAr ? 'تم إنشاء الحساب بنجاح! مرحباً بك في تاج محل.' : 'Account created successfully! Welcome to Taj Mahal.');
     router.push('/profile');
   };

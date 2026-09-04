@@ -25,7 +25,7 @@ export default function LoginPage() {
 
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (login) await login();
+    if (login) await login(email, password);
     toast.success(isAr ? 'تم تسجيل الدخول بنجاح!' : 'Logged in successfully!');
     router.push('/profile');
   };
@@ -36,7 +36,7 @@ export default function LoginPage() {
       setOtpSent(true);
       toast.success(isAr ? 'تم إرسال رمز التحقق إلى هاتفك' : 'Verification code sent to your phone');
     } else {
-      if (loginWithPhone) await loginWithPhone();
+      if (loginWithPhone) await loginWithPhone(phone);
       toast.success(isAr ? 'تم التحقق وتسجيل الدخول بنجاح!' : 'Logged in successfully via Phone OTP!');
       router.push('/profile');
     }
