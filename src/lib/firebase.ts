@@ -25,7 +25,8 @@ import {
   Timestamp,
   type Firestore,
 } from "firebase/firestore";
-import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
+import { getAnalytics, isSupported as isAnalyticsSupported, type Analytics } from "firebase/analytics";
+import { getMessaging, getToken, onMessage, isSupported as isMessagingSupported, type Messaging } from "firebase/messaging";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -38,6 +39,8 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-FRHPNN48C4",
 };
 
+export const VAPID_KEY = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY || "BO8pfT4EZKzof7bGmPevECF0dHw6uFLJbduip2yx51qTRuVOQ-DfCbh6XHjEx9YKUhb5_7UNmIyW5nU5mDGm3ls";
+
 // Initialize Firebase (prevent duplicate initialization)
 const app: FirebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 const auth: Auth = getAuth(app);
@@ -45,13 +48,60 @@ const db: Firestore = getFirestore(app);
 
 let analytics: Analytics | null = null;
 if (typeof window !== "undefined") {
-  isSupported().then((supported) => {
+  isAnalyticsSupported().then((supported) => {
     if (supported) {
       analytics = getAnalytics(app);
     }
   }).catch((err) => {
     console.warn("Analytics initialization skipped:", err);
   });
+}
+
+// Request FCM Token for Web Push Notifications
+export async function requestFCMToken(): Promise<string | null> {
+  if (typeof window === "undefined" || !("Notification" in window)) {
+    return null;
+  }
+
+  try {
+    const supported = await isMessagingSupported();
+    if (!supported) return null;
+
+    const permission = await Notification.requestPermission();
+    if (permission === "granted") {
+      const messaging = getMessaging(app);
+      const currentToken = await getToken(messaging, {
+        vapidKey: VAPID_KEY,
+      });
+      if (currentToken) {
+        localStorage.setItem("fcm_token", currentToken);
+        return currentToken;
+      }
+    }
+  } catch (err) {
+    console.warn("Error retrieving FCM Web Push token:", err);
+  }
+
+  return null;
+}
+
+// Listen for foreground push messages
+export function onForegroundMessage(callback: (payload: any) => void) {
+  if (typeof window === "undefined") return () => {};
+
+  let unsubscribe = () => {};
+  isMessagingSupported().then((supported) => {
+    if (supported) {
+      try {
+        const messaging = getMessaging(app);
+        unsubscribe = onMessage(messaging, callback);
+      } catch (err) {
+        console.warn("Error setting onMessage listener:", err);
+      }
+    }
+  });
+
+  return () => unsubscribe();
 }
 
 export {
